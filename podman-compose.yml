@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  edge-ai-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: edge-ai-inference
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    restart: unless-stopped
+    networks:
+      - edge-network
+
+networks:
+  edge-network:
+    driver: bridge
